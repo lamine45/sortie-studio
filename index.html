@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Studio de préparation des sorties Suno, DistroKid et TikTok."
+    />
+    <title>Sortie Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="noise"></div>
+    <header class="topbar">
+      <a class="brand" href="#">
+        <span class="brand-mark">S</span>
+        <span>Sortie Studio</span>
+      </a>
+      <div class="status">
+        <span class="status-dot"></span>
+        Sauvegarde locale active
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">SUNO → DISTROKID → TIKTOK</p>
+          <h1>Une seule piste.<br /><em>Une sortie complète.</em></h1>
+        </div>
+        <p class="hero-copy">
+          Prépare ton morceau, vérifie les droits, rassemble les informations
+          DistroKid et fabrique ton contenu TikTok au même endroit.
+        </p>
+      </section>
+
+      <nav class="steps" aria-label="Étapes de la sortie">
+        <button class="step active" data-step="1">
+          <span>01</span>
+          Morceau
+        </button>
+        <button class="step" data-step="2">
+          <span>02</span>
+          Distribution
+        </button>
+        <button class="step" data-step="3">
+          <span>03</span>
+          TikTok
+        </button>
+        <button class="step" data-step="4">
+          <span>04</span>
+          Validation
+        </button>
+      </nav>
+
+      <form id="releaseForm">
+        <section class="panel active" data-panel="1">
+          <div class="panel-heading">
+            <div>
+              <p class="section-number">01 / LE MORCEAU</p>
+              <h2>Ajoute ta création Suno</h2>
+            </div>
+            <span class="pill required">Requis</span>
+          </div>
+
+          <div class="upload-grid">
+            <label class="dropzone audio-drop">
+              <input id="audioInput" type="file" accept="audio/*" />
+              <span class="upload-icon">↗</span>
+              <strong id="audioLabel">Déposer le fichier audio</strong>
+              <small>WAV ou MP3 haute qualité</small>
+            </label>
+
+            <label class="dropzone cover-drop" id="coverDrop">
+              <input id="coverInput" type="file" accept="image/*" />
+              <span class="upload-icon">+</span>
+              <strong id="coverLabel">Ajouter la pochette</strong>
+              <small>Carrée, idéalement 3000 × 3000 px</small>
+            </label>
+          </div>
+
+          <audio id="audioPlayer" controls hidden></audio>
+
+          <div class="fields two-cols">
+            <label>
+              <span>Titre du morceau</span>
+              <input id="title" name="title" required placeholder="Ex. Dakar la nuit" />
+            </label>
+            <label>
+              <span>Nom d’artiste</span>
+              <input id="artist" name="artist" required placeholder="Ton nom d’artiste" />
+            </label>
+            <label>
+              <span>Langue principale</span>
+              <select id="language" name="language">
+                <option>Français</option>
+                <option>Wolof</option>
+                <option>Pulaar</option>
+                <option>Anglais</option>
+                <option>Instrumental</option>
+                <option>Autre</option>
+              </select>
+            </label>
+            <label>
+              <span>Genre</span>
+              <select id="genre" name="genre">
+                <option>Afrobeats</option>
+                <option>Mbalax</option>
+                <option>Afropop</option>
+                <option>Hip-hop / Rap</option>
+                <option>R&B</option>
+                <option>Pop</option>
+                <option>Électronique</option>
+                <option>Autre</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="rights-card">
+            <div>
+              <strong>Droits commerciaux Suno</strong>
+              <p>Le morceau doit avoir été créé pendant un abonnement Pro ou Premier.</p>
+            </div>
+            <label class="switch-row">
+              <input id="commercialRights" type="checkbox" />
+              <span class="switch"></span>
+              <span>Je confirme</span>
+            </label>
+          </div>
+        </section>
+
+        <section class="panel" data-panel="2">
+          <div class="panel-heading">
+            <div>
+              <p class="section-number">02 / DISTRIBUTION</p>
+              <h2>Prépare la fiche DistroKid</h2>
+            </div>
+            <span class="pill manual">Validation manuelle</span>
+          </div>
+
+          <div class="fields two-cols">
+            <label>
+              <span>Date de sortie souhaitée</span>
+              <input id="releaseDate" name="releaseDate" type="date" />
+            </label>
+            <label>
+              <span>Label</span>
+              <input id="label" name="label" placeholder="Indépendant ou nom du label" />
+            </label>
+            <label>
+              <span>Auteur / compositeur</span>
+              <input id="songwriter" name="songwriter" placeholder="Nom légal complet" />
+            </label>
+            <label>
+              <span>Paroles explicites</span>
+              <select id="explicit" name="explicit">
+                <option value="non">Non</option>
+                <option value="oui">Oui</option>
+                <option value="clean">Version clean</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="full-field">
+            <span>Paroles</span>
+            <textarea
+              id="lyrics"
+              name="lyrics"
+              rows="9"
+              placeholder="Colle les paroles ici pour préparer les clips et les plateformes..."
+            ></textarea>
+          </label>
+
+          <div class="store-card">
+            <div class="store-icon">DK</div>
+            <div>
+              <strong>DistroKid</strong>
+              <p>La fiche sera exportée pour faciliter la saisie sur DistroKid.</p>
+            </div>
+            <span class="connection pending">Étape manuelle</span>
+          </div>
+        </section>
+
+        <section class="panel" data-panel="3">
+          <div class="panel-heading">
+            <div>
+              <p class="section-number">03 / PROMOTION</p>
+              <h2>Compose ton TikTok</h2>
+            </div>
+            <span class="pill accent">9:16</span>
+          </div>
+
+          <div class="tiktok-layout">
+            <div class="phone">
+              <div class="phone-screen" id="phoneScreen">
+                <div class="phone-glow"></div>
+                <img id="phoneCover" alt="" hidden />
+                <div class="phone-overlay"></div>
+                <div class="preview-copy">
+                  <small>NOUVELLE SORTIE</small>
+                  <strong id="previewTitle">Titre du morceau</strong>
+                  <span id="previewArtist">@artiste</span>
+                </div>
+                <div class="progress-line"><span></span></div>
+              </div>
+            </div>
+
+            <div class="tiktok-fields">
+              <label>
+                <span>Phrase d’accroche</span>
+                <input
+                  id="hook"
+                  name="hook"
+                  placeholder="Le son que tu vas écouter tout l’été..."
+                />
+              </label>
+              <label>
+                <span>Description TikTok</span>
+                <textarea
+                  id="caption"
+                  name="caption"
+                  rows="5"
+                  placeholder="Mon nouveau morceau est disponible..."
+                ></textarea>
+              </label>
+              <label>
+                <span>Hashtags</span>
+                <input
+                  id="hashtags"
+                  name="hashtags"
+                  value="#NouveauSon #MusiqueAfricaine #PourToi"
+                />
+              </label>
+              <div class="store-card">
+                <div class="store-icon tiktok-icon">♪</div>
+                <div>
+                  <strong>Compte TikTok</strong>
+                  <p>Connexion API nécessaire pour publier automatiquement.</p>
+                </div>
+                <button class="connect-button" type="button" id="connectTikTok">
+                  Configurer
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" data-panel="4">
+          <div class="panel-heading">
+            <div>
+              <p class="section-number">04 / VALIDATION</p>
+              <h2>Tout est prêt ?</h2>
+            </div>
+            <span class="pill">Contrôle final</span>
+          </div>
+
+          <div class="summary-grid">
+            <article class="summary-card">
+              <span class="summary-index">A</span>
+              <div>
+                <strong>Audio et identité</strong>
+                <p id="summaryTrack">Morceau à compléter</p>
+              </div>
+              <span class="check" id="trackCheck">–</span>
+            </article>
+            <article class="summary-card">
+              <span class="summary-index">B</span>
+              <div>
+                <strong>Droits commerciaux</strong>
+                <p id="summaryRights">Confirmation nécessaire</p>
+              </div>
+              <span class="check" id="rightsCheck">–</span>
+            </article>
+            <article class="summary-card">
+              <span class="summary-index">C</span>
+              <div>
+                <strong>Fiche DistroKid</strong>
+                <p id="summaryDistro">Informations à compléter</p>
+              </div>
+              <span class="check" id="distroCheck">–</span>
+            </article>
+            <article class="summary-card">
+              <span class="summary-index">D</span>
+              <div>
+                <strong>Publication TikTok</strong>
+                <p id="summaryTikTok">Contenu à préparer</p>
+              </div>
+              <span class="check" id="tiktokCheck">–</span>
+            </article>
+          </div>
+
+          <div class="final-actions">
+            <button class="secondary-button" type="button" id="saveProject">
+              Sauvegarder le projet
+            </button>
+            <button class="primary-button" type="button" id="exportPackage">
+              Exporter le dossier de sortie
+              <span>↗</span>
+            </button>
+          </div>
+          <p class="export-note" id="exportNote"></p>
+        </section>
+
+        <div class="form-nav">
+          <button class="back-button" type="button" id="previousStep" disabled>
+            ← Retour
+          </button>
+          <button class="next-button" type="button" id="nextStep">
+            Continuer <span>→</span>
+          </button>
+        </div>
+      </form>
+    </main>
+
+    <dialog id="setupDialog">
+      <button class="dialog-close" type="button" id="closeDialog">×</button>
+      <p class="section-number">CONNEXION TIKTOK</p>
+      <h2>Préparer la publication automatique</h2>
+      <p>
+        Il faut créer une application TikTok Developer, demander l’accès
+        <code>video.publish</code>, puis ajouter ici l’adresse du serveur sécurisé.
+      </p>
+      <label>
+        <span>Adresse du serveur d’automatisation</span>
+        <input id="apiEndpoint" placeholder="https://api.ton-domaine.com" />
+      </label>
+      <button class="primary-button" type="button" id="saveEndpoint">
+        Enregistrer la configuration
+      </button>
+    </dialog>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
