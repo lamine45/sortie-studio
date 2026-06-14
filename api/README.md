@@ -17,6 +17,7 @@ Ajouter les variables d’environnement suivantes dans Render :
 - `TIKTOK_CLIENT_SECRET`
 - `TIKTOK_REDIRECT_URI`
 - `APP_URL`
+- `DATA_DIR` avec la valeur `/var/data`
 
 L’adresse de redirection doit être exactement :
 
@@ -35,6 +36,18 @@ https://NOM-DU-SERVICE.onrender.com/health
 ```
 
 Le serveur doit répondre avec `{"ok":true}`.
+
+## Stockage persistant
+
+Ajouter un **Persistent Disk** Render monté sur `/var/data`. Il conserve la
+connexion TikTok lors des redéploiements. Sans disque, il faudra reconnecter le
+compte après un redémarrage du service.
+
+## Publication
+
+L’application charge les options de confidentialité du compte, demande une
+confirmation explicite, envoie la vidéo puis conserve le `publish_id` permettant
+de consulter son état de traitement.
 
 ## Sécurité
 

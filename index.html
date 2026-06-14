@@ -238,6 +238,21 @@
                   value="#NouveauSon #MusiqueAfricaine #PourToi"
                 />
               </label>
+              <label class="video-upload">
+                <span>Vidéo verticale à publier</span>
+                <input id="tiktokVideo" type="file" accept="video/mp4,video/quicktime,video/webm" />
+              </label>
+              <label>
+                <span>Visibilité TikTok</span>
+                <select id="privacyLevel" disabled>
+                  <option value="">Connecte TikTok pour charger les choix</option>
+                </select>
+              </label>
+              <div class="publish-options">
+                <label><input id="disableComments" type="checkbox" /> Désactiver les commentaires</label>
+                <label><input id="disableDuet" type="checkbox" /> Désactiver les Duos</label>
+                <label><input id="disableStitch" type="checkbox" /> Désactiver les Collages</label>
+              </div>
               <div class="store-card">
                 <div class="store-icon tiktok-icon">♪</div>
                 <div>
@@ -248,6 +263,15 @@
                   Configurer
                 </button>
               </div>
+              <label class="consent-row">
+                <input id="publishConsent" type="checkbox" />
+                <span>Je confirme vouloir envoyer cette vidéo sur mon compte TikTok.</span>
+              </label>
+              <button class="primary-button publish-button" type="button" id="publishTikTok">
+                Publier sur TikTok
+                <span>→</span>
+              </button>
+              <p class="publish-status" id="publishStatus"></p>
             </div>
           </div>
         </section>

@@ -553,6 +553,54 @@ textarea:focus {
   gap: 20px;
 }
 
+.video-upload input {
+  padding: 11px;
+}
+
+.publish-options {
+  display: grid;
+  gap: 10px;
+  padding: 18px;
+  border: 1px solid var(--line);
+}
+
+.publish-options label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.publish-options input,
+.consent-row input {
+  width: auto;
+}
+
+.consent-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 16px;
+  background: var(--paper-deep);
+}
+
+.consent-row span {
+  margin: 0;
+  font: 600 13px/1.45 "Manrope", sans-serif;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.publish-button {
+  width: 100%;
+}
+
+.publish-status {
+  margin: -8px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
 .tiktok-fields .store-card {
   margin-top: 4px;
 }

@@ -113,6 +113,50 @@ function updateLivePreview() {
     : "@artiste";
 }
 
+function apiEndpoint() {
+  return state.tiktokEndpoint.replace(/\/+$/, "");
+}
+
+async function loadTikTokCreator() {
+  if (!state.tiktokEndpoint) return;
+  const connectButton = document.querySelector("#connectTikTok");
+  try {
+    const statusResponse = await fetch(`${apiEndpoint()}/auth/status`);
+    const status = await statusResponse.json();
+    if (!status.connected) {
+      connectButton.textContent = "Connecter";
+      return;
+    }
+
+    const creatorResponse = await fetch(`${apiEndpoint()}/tiktok/creator`);
+    const creator = await creatorResponse.json();
+    if (!creatorResponse.ok) throw new Error(creator.error);
+
+    const privacy = document.querySelector("#privacyLevel");
+    privacy.innerHTML = "";
+    const labels = {
+      PUBLIC_TO_EVERYONE: "Public",
+      MUTUAL_FOLLOW_FRIENDS: "Amis mutuels",
+      FOLLOWER_OF_CREATOR: "Abonnés",
+      SELF_ONLY: "Moi uniquement",
+    };
+    creator.privacy_level_options.forEach((value) => {
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = labels[value] || value;
+      privacy.append(option);
+    });
+    privacy.disabled = false;
+    document.querySelector("#disableComments").disabled = creator.comment_disabled;
+    document.querySelector("#disableDuet").disabled = creator.duet_disabled;
+    document.querySelector("#disableStitch").disabled = creator.stitch_disabled;
+    connectButton.textContent = `@${creator.creator_username || "connecté"}`;
+    showToast("Compte TikTok connecté.");
+  } catch {
+    connectButton.textContent = "Reconnecter";
+  }
+}
+
 function setCheck(id, passed) {
   const element = document.querySelector(`#${id}`);
   element.textContent = passed ? "✓" : "–";
@@ -274,11 +318,51 @@ document.querySelector("#saveEndpoint").addEventListener("click", () => {
   state.tiktokEndpoint = document.querySelector("#apiEndpoint").value.trim();
   saveProject(false);
   setupDialog.close();
+  loadTikTokCreator();
   showToast(
     state.tiktokEndpoint
       ? "Serveur TikTok enregistré."
       : "Configuration laissée en attente.",
   );
+});
+
+document.querySelector("#publishTikTok").addEventListener("click", async () => {
+  const status = document.querySelector("#publishStatus");
+  const video = document.querySelector("#tiktokVideo").files[0];
+  const consent = document.querySelector("#publishConsent").checked;
+  const privacyLevel = document.querySelector("#privacyLevel").value;
+
+  if (!state.tiktokEndpoint) return showToast("Configure d’abord ton serveur Render.");
+  if (!video) return showToast("Ajoute la vidéo verticale à publier.");
+  if (!privacyLevel) return showToast("Connecte TikTok et choisis la visibilité.");
+  if (!consent) return showToast("Confirme la publication avant l’envoi.");
+
+  const caption = [
+    document.querySelector("#caption").value.trim(),
+    document.querySelector("#hashtags").value.trim(),
+  ].filter(Boolean).join("\n\n");
+  const data = new FormData();
+  data.append("video", video);
+  data.append("caption", caption);
+  data.append("privacyLevel", privacyLevel);
+  data.append("disableComment", document.querySelector("#disableComments").checked);
+  data.append("disableDuet", document.querySelector("#disableDuet").checked);
+  data.append("disableStitch", document.querySelector("#disableStitch").checked);
+  data.append("consent", "true");
+
+  status.textContent = "Envoi de la vidéo à TikTok…";
+  try {
+    const response = await fetch(`${apiEndpoint()}/tiktok/publish`, {
+      method: "POST",
+      body: data,
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error);
+    status.textContent = `Vidéo envoyée. Référence : ${result.publishId}`;
+    showToast("TikTok traite maintenant la vidéo.");
+  } catch (error) {
+    status.textContent = `Publication impossible : ${error.message}`;
+  }
 });
 
 try {
@@ -294,3 +378,4 @@ if (!document.querySelector("#releaseDate").value) {
 }
 
 updateLivePreview();
+loadTikTokCreator();
